@@ -1,0 +1,107 @@
+.location-selector-container {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.location-selector-content {
+  max-width: 800px;
+  width: 100%;
+}
+
+.location-selector-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.location-selector-subtitle {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 20px;
+}
+
+.location-button {
+  background: white;
+  border: none;
+  border-radius: 15px;
+  padding: 40px 30px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  min-height: 140px;
+}
+
+.location-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: #f8f9ff;
+}
+
+.location-button:active {
+  transform: translateY(-2px);
+}
+
+.location-button-text {
+  text-align: left;
+}
+
+.location-button-name {
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.location-button-description {
+  color: #999;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.location-button-arrow {
+  font-size: 2.5rem;
+  color: #667eea;
+}
+
+/* Tablet landscape mode */
+@media (orientation: landscape) and (max-height: 600px) {
+  .location-selector-title {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+  }
+  
+  .location-selector-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+  }
+  
+  .location-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 10px;
+  }
+  
+  .location-button {
+    padding: 25px 20px;
+    font-size: 1.3rem;
+    min-height: 100px;
+  }
+}

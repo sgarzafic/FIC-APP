@@ -1,0 +1,32 @@
+{
+  "name": "fic-app-backend",
+  "version": "1.0.0",
+  "description": "Gate Guard Visitor Management System - Backend API",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "test": "jest",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "sqlite3": "^5.1.6",
+    "pg": "^8.8.0",
+    "uuid": "^9.0.0",
+    "express-validator": "^7.0.0",
+    "csv-writer": "^1.6.0",
+    "googleapis": "^118.0.0",
+    "google-auth-library": "^9.0.0",
+    "pdfkit": "^0.13.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22",
+    "jest": "^29.5.0"
+  }
+}
