@@ -1,0 +1,412 @@
+{
+  "app": {
+    "name": "FIC-APP",
+    "version": "1.0.0",
+    "description": "Gate Guard Visitor Management System",
+    "type": "tablet-app",
+    "environment": "production"
+  },
+  "branding": {
+    "primaryColor": "#667eea",
+    "secondaryColor": "#764ba2",
+    "accentColor": "#ff6b6b",
+    "successColor": "#34a853",
+    "warningColor": "#ff9800",
+    "dangerColor": "#f44336",
+    "infoColor": "#4285f4",
+    "backgroundColor": "#f5f5f5",
+    "cardBackground": "#ffffff",
+    "textPrimary": "#333333",
+    "textSecondary": "#666666",
+    "textMuted": "#999999",
+    "borderColor": "#e0e0e0",
+    "shadowLight": "0 2px 8px rgba(0, 0, 0, 0.1)",
+    "shadowMedium": "0 4px 12px rgba(0, 0, 0, 0.15)",
+    "shadowDark": "0 10px 30px rgba(0, 0, 0, 0.2)"
+  },
+  "api": {
+    "baseURL": "http://localhost:5000/api",
+    "timeout": 30000,
+    "retryAttempts": 3,
+    "endpoints": {
+      "locations": "/locations",
+      "visitors": "/visitors",
+      "reports": "/reports",
+      "auth": "/auth"
+    }
+  },
+  "database": {
+    "type": "sqlite",
+    "name": "visitors.sqlite3",
+    "tables": [
+      {
+        "name": "locations",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER PRIMARY KEY AUTOINCREMENT"
+          },
+          {
+            "name": "name",
+            "type": "TEXT NOT NULL UNIQUE"
+          },
+          {
+            "name": "description",
+            "type": "TEXT"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          }
+        ]
+      },
+      {
+        "name": "users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER PRIMARY KEY AUTOINCREMENT"
+          },
+          {
+            "name": "name",
+            "type": "TEXT NOT NULL"
+          },
+          {
+            "name": "email",
+            "type": "TEXT UNIQUE"
+          },
+          {
+            "name": "role",
+            "type": "TEXT DEFAULT 'guard'"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          }
+        ]
+      },
+      {
+        "name": "visitors",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER PRIMARY KEY AUTOINCREMENT"
+          },
+          {
+            "name": "location_id",
+            "type": "INTEGER NOT NULL",
+            "foreignKey": "locations(id)"
+          },
+          {
+            "name": "first_name",
+            "type": "TEXT NOT NULL"
+          },
+          {
+            "name": "last_name",
+            "type": "TEXT NOT NULL"
+          },
+          {
+            "name": "purpose",
+            "type": "TEXT"
+          },
+          {
+            "name": "phone",
+            "type": "TEXT"
+          },
+          {
+            "name": "company",
+            "type": "TEXT"
+          },
+          {
+            "name": "sign_in_time",
+            "type": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "sign_out_time",
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "signed_in_by",
+            "type": "INTEGER",
+            "foreignKey": "users(id)"
+          },
+          {
+            "name": "signed_out_by",
+            "type": "INTEGER",
+            "foreignKey": "users(id)"
+          },
+          {
+            "name": "is_checked_out",
+            "type": "BOOLEAN DEFAULT 0"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          }
+        ]
+      }
+    ]
+  },
+  "locations": [
+    {
+      "id": 1,
+      "name": "Main Gate",
+      "description": "Main entrance gate",
+      "icon": "🚪",
+      "position": "North",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "South Gate",
+      "description": "South side entrance",
+      "icon": "🚧",
+      "position": "South",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "North Gate",
+      "description": "North side entrance",
+      "icon": "🚧",
+      "position": "North",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "Loading Dock",
+      "description": "Loading and delivery area",
+      "icon": "📦",
+      "position": "East",
+      "active": true
+    }
+  ],
+  "gateGuards": [
+    {
+      "id": 1,
+      "name": "John Smith",
+      "email": "john.smith@company.com",
+      "role": "guard",
+      "phone": "555-0001",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Maria Garcia",
+      "email": "maria.garcia@company.com",
+      "role": "guard",
+      "phone": "555-0002",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Ahmed Hassan",
+      "email": "ahmed.hassan@company.com",
+      "role": "guard",
+      "phone": "555-0003",
+      "active": true
+    }
+  ],
+  "settings": {
+    "tablet": {
+      "orientation": "portrait",
+      "lockOrientation": false,
+      "keepScreenOn": true,
+      "fontSize": {
+        "small": "0.9rem",
+        "base": "1rem",
+        "large": "1.2rem",
+        "xlarge": "1.8rem",
+        "2xlarge": "2.5rem",
+        "3xlarge": "3.5rem"
+      }
+    },
+    "ui": {
+      "buttonSize": {
+        "small": "8px 16px",
+        "medium": "12px 25px",
+        "large": "14px 28px",
+        "xlarge": "20px 40px"
+      },
+      "borderRadius": "8px",
+      "animationDuration": "300ms",
+      "refreshInterval": 30000,
+      "sessionTimeout": 3600000
+    },
+    "features": {
+      "googleDriveExport": true,
+      "csvDownload": true,
+      "pdfExport": false,
+      "emailReports": false,
+      "multipleLocations": true,
+      "visitorPhotos": false,
+      "visitorBadges": false,
+      "qrCodeScanning": false
+    },
+    "reporting": {
+      "autoExportTime": "17:00",
+      "reportFormat": "csv",
+      "includeCheckedOut": true,
+      "groupByCompany": false,
+      "calculateDuration": true
+    }
+  },
+  "googleDrive": {
+    "enabled": true,
+    "rootFolder": "FIC-APP Reports",
+    "folderStructure": "location/date",
+    "fileNaming": "{location} - {date}",
+    "fileFormat": "csv",
+    "autoUpload": false
+  },
+  "validation": {
+    "firstName": {
+      "required": true,
+      "minLength": 2,
+      "maxLength": 50
+    },
+    "lastName": {
+      "required": true,
+      "minLength": 2,
+      "maxLength": 50
+    },
+    "company": {
+      "required": false,
+      "maxLength": 100
+    },
+    "purpose": {
+      "required": false,
+      "maxLength": 500
+    },
+    "phone": {
+      "required": false,
+      "pattern": "^[0-9\\-\\+\\s\\(\\)]*$"
+    }
+  },
+  "csvExport": {
+    "columns": [
+      "Visitor Name",
+      "Company",
+      "Purpose",
+      "Phone",
+      "Sign In Time",
+      "Sign Out Time",
+      "Duration"
+    ],
+    "dateFormat": "YYYY-MM-DD HH:mm:ss",
+    "delimiter": ",",
+    "includeHeader": true,
+    "encoding": "utf-8"
+  },
+  "notifications": {
+    "signInSuccess": {
+      "enabled": true,
+      "message": "Visitor signed in successfully",
+      "duration": 3000
+    },
+    "signOutSuccess": {
+      "enabled": true,
+      "message": "Visitor signed out successfully",
+      "duration": 3000
+    },
+    "exportSuccess": {
+      "enabled": true,
+      "message": "Report exported to Google Drive",
+      "duration": 5000
+    },
+    "error": {
+      "enabled": true,
+      "message": "An error occurred",
+      "duration": 5000
+    }
+  },
+  "security": {
+    "sessionTimeout": 3600000,
+    "requireLocationSelection": true,
+    "persistLocation": true,
+    "clearLocationOnLogout": false,
+    "encryptLocalStorage": false,
+    "requirePasswordChange": false,
+    "passwordPolicy": {
+      "minLength": 8,
+      "requireNumbers": true,
+      "requireSpecialChars": false
+    }
+  },
+  "features": {
+    "signInForm": {
+      "firstName": true,
+      "lastName": true,
+      "company": true,
+      "phone": true,
+      "purpose": true,
+      "photo": false,
+      "idVerification": false
+    },
+    "visitorList": {
+      "showCompany": true,
+      "showPurpose": true,
+      "showDuration": true,
+      "showSignInTime": true,
+      "sortBy": "sign_in_time",
+      "sortOrder": "descending"
+    },
+    "reporting": {
+      "exportToGoogleDrive": true,
+      "downloadAsCSV": true,
+      "downloadAsPDF": false,
+      "emailReport": false,
+      "printReport": false
+    }
+  },
+  "integrations": {
+    "googleDrive": {
+      "enabled": true,
+      "apiVersion": "v3",
+      "scopes": [
+        "https://www.googleapis.com/auth/drive.file"
+      ]
+    },
+    "email": {
+      "enabled": false,
+      "provider": "smtp",
+      "from": "noreply@company.com"
+    },
+    "sso": {
+      "enabled": false,
+      "provider": "oauth"
+    }
+  },
+  "theme": {
+    "light": {
+      "primary": "#667eea",
+      "secondary": "#764ba2",
+      "background": "#f5f5f5",
+      "surface": "#ffffff",
+      "error": "#f44336",
+      "success": "#34a853",
+      "warning": "#ff9800",
+      "info": "#4285f4"
+    },
+    "dark": {
+      "primary": "#7986cb",
+      "secondary": "#9575cd",
+      "background": "#121212",
+      "surface": "#1e1e1e",
+      "error": "#cf6679",
+      "success": "#66bb6a",
+      "warning": "#ffa726",
+      "info": "#42a5f5"
+    }
+  },
+  "version": "1.0.0",
+  "lastUpdated": "2026-07-11"
+}
